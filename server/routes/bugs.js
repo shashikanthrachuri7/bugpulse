@@ -57,7 +57,6 @@ router.patch("/:id/assign", async (req, res) => {
   await bug.save();
   res.json(await loadBug(bug._id));
 });
-
 router.patch("/:id/status", async (req, res) => {
   const { status, resolution } = req.body;
   const bug = await Bug.findById(req.params.id);
@@ -65,6 +64,9 @@ router.patch("/:id/status", async (req, res) => {
 
   if (!(TRANSITIONS[bug.status] || []).includes(status))
     return res.status(400).json({ error: `Cannot move from ${bug.status} to ${status}` });
+
+  if (status === "Assigned")
+    return res.status(400).json({ error: "Use the assign option to assign a bug" });
 
   const isAssignee = String(bug.assignedTo) === req.user.id;
   const isReporter = String(bug.reportedBy) === req.user.id;

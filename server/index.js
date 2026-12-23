@@ -1,4 +1,8 @@
 require("dotenv").config();
+if (!process.env.JWT_SECRET) {
+  console.error("JWT_SECRET is missing in .env");
+  process.exit(1);
+}
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
