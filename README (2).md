@@ -4,6 +4,9 @@ A bug tracker for small software teams, built with the MERN stack (MongoDB, Expr
 Testers report bugs, a developer is assigned, the bug moves through a fixed workflow, and every bug
 shows a fix-by time so the urgent ones are easy to spot.
 
+**Live demo:** https://bugpulse-1.onrender.com
+(Free hosting: the first load after a quiet period can take about a minute while the server wakes up.)
+
 ## Features
 
 - **Accounts and roles:** sign up and log in as a *Reporter* (files and verifies bugs) or a *Developer* (fixes bugs). Passwords are hashed and sessions use JWT.
@@ -108,19 +111,22 @@ npm run dev
 
 Open http://localhost:5173, register one **Reporter** and one **Developer** account (use a private window for the second), and try the workflow.
 
-The client calls the API at `http://localhost:5000/api` (set in `client/src/api.js`).
+The client calls the API at `http://localhost:5000/api` by default. Set `VITE_API_URL` (for example in `client/.env`) to point it at a different API address.
+
+## Deployment
+
+- **Database:** MongoDB Atlas.
+- **API:** a Render web service (root directory `server`, start command `node index.js`) with the environment variables `MONGO_URI` and `JWT_SECRET`. API address: https://bugpulse-4sh7.onrender.com/api
+- **Web app:** a Render static site (root directory `client`, build command `npm install && npm run build`, publish directory `dist`) with `VITE_API_URL` set to the API address above.
+- Secrets live only in the hosting dashboard and in a local `.env` file that is not committed.
 
 ## Screenshots
 
-| Login | Bug list |
-|---|---|
-| ![Login](screenshots/login.png) | ![Bug list](screenshots/bug-list.png) |
+Taken from the deployed app.
 
-| Report bug | Bug details |
+| Reporter view | Developer view |
 |---|---|
-| ![Report bug](screenshots/report-bug.png) | ![Bug details](screenshots/bug-detail.png) |
-
-![Validation error](screenshots/error-message.png)
+| ![Reporter view](screenshots/UI/REPORTER.png) | ![Developer view](screenshots/UI/developer.png) |
 
 ## Testing
 
